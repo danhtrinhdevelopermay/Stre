@@ -4,13 +4,12 @@ import { useState } from "react";
 import { ArrowLeft, Copy, Check, Settings, Video } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import type { LiveStream } from "@shared/schema";
 
 export default function StreamDetailPage() {
   const [, params] = useRoute("/stream/:id");
   const [copiedField, setCopiedField] = useState<string | null>(null);
 
-  const { data: stream, isLoading } = useQuery<LiveStream>({
+  const { data: stream, isLoading } = useQuery<any>({
     queryKey: [`/api/streams/${params?.id}`],
     enabled: !!params?.id,
   });

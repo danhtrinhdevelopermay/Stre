@@ -7,7 +7,6 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { useToast } from "@/hooks/use-toast";
-import type { LiveStream } from "@shared/schema";
 import { apiRequest, queryClient } from "@/lib/queryClient";
 
 export default function HomePage() {
@@ -16,7 +15,7 @@ export default function HomePage() {
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const { toast } = useToast();
 
-  const { data: streams = [], isLoading } = useQuery<LiveStream[]>({
+  const { data: streams = [], isLoading } = useQuery<any[]>({
     queryKey: ["/api/streams"],
   });
 

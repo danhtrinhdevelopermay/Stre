@@ -5,7 +5,6 @@ import Hls from "hls.js";
 import { ArrowLeft, Radio, RefreshCw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import type { LiveStream } from "@shared/schema";
 
 export default function WatchPage() {
   const [, params] = useRoute("/watch/:id");
@@ -13,13 +12,13 @@ export default function WatchPage() {
   const hlsRef = useRef<Hls | null>(null);
   const [isLive, setIsLive] = useState(false);
 
-  const { data: stream, isLoading } = useQuery<LiveStream>({
+  const { data: stream, isLoading } = useQuery<any>({
     queryKey: [`/api/streams/${params?.id}`],
     enabled: !!params?.id,
     refetchInterval: 5000,
   });
 
-  const { data: statusData } = useQuery({
+  const { data: statusData } = useQuery<{ status: string; cloudinaryData: any }>({
     queryKey: [`/api/streams/${params?.id}/status`],
     enabled: !!params?.id,
     refetchInterval: 5000,
@@ -49,7 +48,7 @@ export default function WatchPage() {
         video.play().catch(() => {});
       });
 
-      hls.on(Hls.Events.ERROR, (event, data) => {
+      hls.on(Hls.Events.ERROR, (_event: any, data: any) => {
         if (data.fatal) {
           switch (data.type) {
             case Hls.ErrorTypes.NETWORK_ERROR:
